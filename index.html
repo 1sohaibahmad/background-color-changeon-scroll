@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Change Color on Scroll</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        transition: background-color 0.5s; /* Smooth transition */
+      }
+      .section-container {
+        height: 100vh;
+      }
+    </style>
+  </head>
+  <body>
+    <section id="section1" class="section-container"></section>
+    <section id="section2" class="section-container"></section>
+    <section id="section3" class="section-container"></section>
+    <section id="section4" class="section-container"></section>
+
+    <script>
+      // Colors for each section
+      const sectionColors = {
+        section1: "lightblue",
+        section2: "lightgreen",
+        section3: "lightpink",
+        section4: "lightyellow",
+      };
+
+      const sections = document.querySelectorAll(".section-container");
+
+      window.addEventListener("scroll", () => {
+        const scrollPosition = window.scrollY + window.innerHeight / 2; // Middle of viewport
+
+        sections.forEach((section) => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.offsetHeight;
+
+          if (
+            scrollPosition >= sectionTop &&
+            scrollPosition < sectionTop + sectionHeight
+          ) {
+            // Set background color based on section ID
+            document.body.style.backgroundColor = sectionColors[section.id];
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
